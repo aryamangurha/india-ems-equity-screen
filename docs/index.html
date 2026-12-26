@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian EMS Equity Screen | Aryaman Gurha</title>
+<meta name="description" content="Fundamental equity screen of the 15 largest companies in a defined universe of 17 Indian electronics manufacturing services companies, with ranking sensitivity analysis.">
+<meta property="og:title" content="Indian EMS Equity Screen">
+<meta property="og:description" content="Fundamental equity screen of the 15 largest companies in a defined universe of 17 Indian electronics manufacturing services companies, with ranking sensitivity analysis.">
+<meta property="og:image" content="https://aryamangurha.github.io/india-ems-equity-screen/social.png">
+<meta property="og:url" content="https://aryamangurha.github.io/india-ems-equity-screen/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2300545e'/><path d='M4 26V14l6-6h18' fill='none' stroke='%23f0b13a' stroke-width='4'/><circle cx='24' cy='22' r='5' fill='none' stroke='%23f0b13a' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#results">Skip to the results</a>
+<nav class="crumb wrap" aria-label="Site"><a data-home href="https://aryamangurha.github.io/">Aryaman Gurha</a> <a href="https://github.com/aryamangurha/india-ems-equity-screen">Source code</a></nav>
+
+<header class="wrap">
+  <h1 aria-label="Indian EMS Equity Screen"><svg id="title" aria-hidden="true"></svg></h1>
+  <div class="cols top">
+    <p class="lede" id="lede" style="grid-column: span 7">Fundamental screen of the 15 largest companies in a defined universe of 17 listed Indian electronics manufacturing services (EMS) companies, using Yahoo Finance data to 24 December 2026.</p>
+    <p style="grid-column: 9 / -1">EMS companies assemble electronics such as phones, air conditioners, automotive circuit boards and avionics for other brands.</p>
+  </div>
+</header>
+
+<main>
+<section id="board" class="wrap">
+  <div class="desk">
+    <div class="mixer">
+      <h2>Scoring weights</h2>
+      <div id="dials"></div>
+      <p class="btns"><button class="quiet" data-w="25,25,20,20,10">Default weights</button> <button class="quiet" data-w="0,30,60,10,0">Cash generation tilt</button> <button class="quiet" data-w="50,10,0,0,40">Growth and momentum tilt</button> <button class="quiet" data-w="0,20,20,60,0">Valuation tilt</button></p>
+      <fieldset class="pick" id="group"><legend>Universe</legend>
+        <label><input type="radio" name="g" value="ems" checked><span>EMS companies</span></label>
+        <label><input type="radio" name="g" value="all"><span>All electronics hardware</span></label></fieldset>
+      <p class="fine">Each dimension is a percentile rank from 0 to 100 within the group. The five lights show the pass/fail filters. Point at a company to see them.</p>
+    </div>
+    <ol id="rows"></ol>
+  </div>
+  <p id="asof" class="fine"></p>
+</section>
+
+<section class="wrap deep">
+  <div class="cols">
+    <div class="stack" style="grid-column: span 5">
+      <h2>Objective</h2>
+      <p class="lead">Rank listed EMS companies on fundamentals, and check whether the ranking holds when the scoring weights change.</p>
+      <p>The output is a shortlist for further research. A high score is not a buy recommendation.</p>
+    </div>
+    <div class="stack" style="grid-column: 7 / -1">
+      <h2>Universe and data</h2>
+      <p>The universe is a list of 17 companies whose main business is electronics manufacturing for other brands. It was compiled for this project and is not a complete list of Indian EMS companies. The 15 largest by market capitalisation are scored.</p>
+      <p>Four years of annual statements, trailing twelve-month figures and three years of daily prices come from Yahoo Finance. The snapshot is dated 24 December 2026 and is stored in the repository.</p>
+    </div>
+  </div>
+  <h2 style="margin-top: clamp(40px, 4vw, 60px)">Methodology</h2>
+  <dl class="method">
+    <div><dt>Growth, 25%</dt><dd>Three-year compound growth in sales and EBITDA.</dd></div>
+    <div><dt>Returns, 25%</dt><dd>Return on capital employed (ROCE) and EBITDA margin.</dd></div>
+    <div><dt>Cash generation, 20%</dt><dd>Operating cash flow divided by EBITDA over three years, working capital days, and net debt to EBITDA.</dd></div>
+    <div><dt>Valuation, 20%</dt><dd>Earnings yield and EBITDA to enterprise value, so that loss-making companies rank last.</dd></div>
+    <div><dt>Momentum, 10%</dt><dd>12-month return excluding the latest month, and six-month return.</dd></div>
+    <div><dt>Pass/fail filters</dt><dd>At least ₹5 crore traded a day, positive EBITDA, net debt below three times EBITDA, operating cash flow of at least 50% of EBITDA, and one year of price history.</dd></div>
+  </dl>
+</section>
+
+<section class="wrap" id="results">
+  <h2>Results</h2>
+  <p class="note">Select a heading to sort. Figures are in ₹ crore (1 crore = 10 million) unless stated otherwise.</p>
+  <div class="scroll"><table id="table"><thead></thead><tbody></tbody></table></div>
+</section>
+
+<section class="wrap gold">
+  <div class="cols">
+    <div class="stack" style="grid-column: span 5">
+      <h2>Conversion of EBITDA into operating cash flow</h2>
+      <p class="big" id="cashTitle"></p>
+      <p id="cashText"></p>
+      <p id="cashWhy"></p>
+    </div>
+    <div style="grid-column: 7 / -1"><svg id="cash" role="img" aria-label="Three-year operating cash flow as a share of EBITDA, by company."></svg></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cols">
+    <div class="stack" style="grid-column: span 4">
+      <h2>Valuation and sales growth</h2>
+      <p>Enterprise value to EBITDA against three-year annual sales growth. Circle area represents market capitalisation.</p>
+      <p class="big" id="growthText"></p>
+    </div>
+    <div style="grid-column: 6 / -1"><svg id="growth" role="img" aria-label="EV to EBITDA against sales growth for each company."></svg></div>
+  </div>
+</section>
+
+<section class="wrap deep">
+  <div class="cols">
+    <div class="stack" style="grid-column: span 4">
+      <h2>Sensitivity of the ranking to the weights</h2>
+      <p>The default weights are a judgement. The screen was repeated with 10,000 random sets of weights. Each line shows the range of ranks between the 5th and 95th percentiles.</p>
+      <p class="big" id="opinionText"></p>
+    </div>
+    <div style="grid-column: 6 / -1"><svg id="opinion" role="img" aria-label="Range of ranks for each company under random weights."></svg></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cols">
+    <div class="stack" style="grid-column: span 6">
+      <h2>Data checks</h2>
+      <p id="vendor"></p>
+      <p>The main Yahoo Finance quote for Vinyas stopped updating in July 2024, so the screen uses the active ticker. The program stops if any quote is more than ten days older than the most recent one.</p>
+    </div>
+    <div class="stack" style="grid-column: 8 / -1">
+      <h2>Reading the scores</h2>
+      <p>With 15 companies, one place in a percentile rank is worth about seven points, so small differences in score are not meaningful.</p>
+      <p>Panache has the highest score but passes three of the five filters. About ₹1.5 crore of its shares trade each day, and its operating cash flow over three years was negative.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap end deep">
+  <div class="cols">
+    <div class="stack" style="grid-column: span 6">
+      <h2>Limitations</h2>
+      <ul class="plain">
+        <li>The universe is defined by judgement and is not comprehensive. Excluded companies and the reasons are listed in <code>data/excluded.csv</code>.</li>
+        <li>Scoring weights and filter thresholds are subjective choices.</li>
+        <li>Yahoo Finance data can contain gaps and inconsistencies, especially for small companies. A filter with missing data counts as failed.</li>
+        <li>Percentile ranks compare companies with each other. They do not show whether the group as a whole is attractively valued.</li>
+        <li>The screen is a single snapshot and has not been tested as an investment strategy.</li>
+      </ul>
+    </div>
+    <div class="stack" style="grid-column: 7 / -1">
+      <h2>Tools</h2>
+      <p>Python, pandas, NumPy, yfinance, Excel, openpyxl and pytest. This page is written in JavaScript, HTML and CSS.</p>
+      <h2>Reproducibility</h2>
+      <pre><code>pip install -r requirements.txt
+python run.py</code></pre>
+      <p>The snapshot is stored in <code>data/</code>. Outputs are written to <code>results/</code>, including the workbook <code>india_ems_screen.xlsx</code>, where the weights can be changed and the ranks recalculate.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap"><p>Aryaman Gurha. <a data-home href="https://aryamangurha.github.io/">All projects</a> <a href="https://github.com/aryamangurha/india-ems-equity-screen">Source code</a></p><p>Student project for learning. Not investment advice.</p></footer>
+
+<script src="kit.js"></script><script src="data.js"></script><script src="page.js"></script>
+</body>
+</html>
